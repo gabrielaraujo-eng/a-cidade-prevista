@@ -34,7 +34,7 @@ export function createGameScreen(section, app) {
     ui = {
       turn: el('b'), lockText: el('b'), lockBar: el('div', { class: 'lock-bar', 'aria-hidden': 'true' }),
       order: el('p', { class: 'order-text' }), reason: el('p', { class: 'reason' }),
-      guess: el('p', { class: 'guess' }), status: el('p', { class: 'status', role: 'status', 'aria-live': 'polite' }),
+      status: el('p', { class: 'status', role: 'status', 'aria-live': 'polite' }),
       note: el('p', { class: 'note' }), log: el('ol', { class: 'log' }),
       info: el('p', { class: 'info', 'aria-live': 'polite' }),
       retry: button('Tentar a análise de novo', () => session.retry(), { class: 'primary', hidden: true }),
@@ -68,7 +68,7 @@ export function createGameScreen(section, app) {
             el('p', {}, 'Bloqueio ', ui.lockText),
             ui.lockBar),
           el('div', { class: 'machine' },
-            el('h2', {}, 'Ordem após sua ação'), ui.order, ui.reason, ui.guess),
+            el('h2', {}, 'Ordem após sua ação'), ui.order, ui.reason),
           ui.status, ui.retry,
           el('div', { class: 'actions' }, ui.wait, ui.echo, ui.inspect, ui.confirm, ui.cancel),
           ui.info, ui.note,
@@ -76,7 +76,6 @@ export function createGameScreen(section, app) {
           el('p', { class: 'legend' },
             el('span', { class: 'key key-order' }, 'ordem'),
             el('span', { class: 'key key-danger' }, 'captura'),
-            el('span', { class: 'key key-guess' }, 'previsão'),
             el('span', { class: 'key key-exit' }, 'saída')))),
       ui.dialog,
     );
@@ -112,7 +111,6 @@ export function createGameScreen(section, app) {
 
     ui.order.textContent = plan ? describeOrder(room, plan.order) : phase === 'thinking' ? 'Analisando…' : '—';
     ui.reason.textContent = plan ? REASONS[plan.reason] : '';
-    ui.guess.textContent = plan ? `Previsão sobre você: ${lowerFirst(describeAction(room, plan.prediction))}` : '';
 
     ui.note.textContent = newRecord ? `Registro encontrado. ${newRecord}` : ui.outcome;
     ui.note.classList.toggle('record-found', !!newRecord);

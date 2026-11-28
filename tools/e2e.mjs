@@ -13,7 +13,7 @@ import { createSolver } from './solver.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const url = process.argv[2] || 'http://localhost:8765/';
 const shots = process.argv[3];
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const errors = [];
 const external = [];
 const done = (m) => console.log('ok  ', m);
@@ -45,6 +45,9 @@ async function playRoom(page, def, levelId, { keyboard = false, shotAt } = {}) {
   while (s.status === 'play') {
     await yourTurn(page);
     const plan = chooseOrder(room, s, LEVELS[levelId], profile, { lastMoves });
+    assert.ok(plan.prediction && typeof plan.prediction.type === 'string');
+    assert.equal(await page.locator('.guess, .ghost, .ghost-label, .route').count(), 0);
+    assert.equal(await page.getByText(/Previsão sobre você:/).count(), 0);
     assert.equal(await page.locator('.order-text').textContent(), describeOrder(room, plan.order));
     const a = solver.bestAction(s, plan.order, room.lock - s.lk);
     assert.ok(a, 'solução comprovada disponível');
@@ -100,6 +103,7 @@ await btn(page, 'Iniciar').click();
 await yourTurn(page);
 await page.keyboard.press('ArrowUp');
 assert.match(await page.locator('.status').textContent(), /Mover para .*(seguro|CAPTURADO)/i);
+assert.equal(await page.locator('.guess, .ghost, .ghost-label, .route').count(), 0);
 await page.keyboard.press('Escape');
 await yourTurn(page);
 done('prévia aparece e pode ser cancelada');

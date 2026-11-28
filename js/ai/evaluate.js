@@ -28,6 +28,15 @@ export function analyze(room, s) {
   let nearest = 99;
   for (const q of s.u) nearest = Math.min(nearest, room.dist[s.p][q]);
 
+  // Opções adjacentes que não colocam o jogador imediatamente ao lado de uma unidade.
+  let safeMoves = 0;
+  for (const n of room.neighbors[s.p]) {
+    if (s.u.includes(n)) continue;
+    if (n === room.exit || s.u.every((q) => room.dist[q][n] > 1)) safeMoves++;
+  }
+  const pursuerDistances = s.u.map((q) => room.dist[s.p][q]).sort((a, b) => a - b);
+  const support = pursuerDistances.length > 1 ? pursuerDistances[1] : 0;
+
   // Folga na entrada mais frágil: positiva se a zona de captura chega antes do jogador.
   let guard = 4;
   for (const a of room.neighbors[room.exit]) {
@@ -35,7 +44,7 @@ export function analyze(room, s) {
     for (const q of s.u) cover = Math.min(cover, Math.max(0, room.dist[q][a] - 1));
     guard = Math.min(guard, Math.max(-6, room.dist[s.p][a] - cover));
   }
-  return { exitDist, space, nearest, guard, turnsLeft: room.lock - s.lk };
+  return { exitDist, space, nearest, safeMoves, support, guard, turnsLeft: room.lock - s.lk };
 }
 
 export function evaluate(room, s, weights) {
@@ -47,6 +56,8 @@ export function evaluate(room, s, weights) {
   let score = weights.route * route - weights.chase * Math.min(f.nearest, 12);
   if (weights.slack) score -= weights.slack * Math.min(slack, 10) - (slack < 0 ? 40 : 0);
   if (weights.space) score -= weights.space * Math.min(f.space, 16) * 0.5;
+  if (weights.mobility) score -= weights.mobility * Math.min(f.safeMoves, 8) * 2;
+  if (weights.support) score -= weights.support * Math.min(f.support, 12);
   if (weights.guard) score += weights.guard * f.guard;
   for (const q of s.u) if (isAdjacent(room, q, s.p)) score += 50;
   return score;

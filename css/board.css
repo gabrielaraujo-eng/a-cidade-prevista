@@ -19,7 +19,6 @@
 .machine p { margin: .1rem 0; min-height: 1.45em; }
 .order-text { font-weight: 700; color: var(--danger); }
 .reason { font-size: .9rem; }
-.guess { font-size: .9rem; color: var(--guess); }
 .status { font-weight: 600; min-height: 2.9em; margin: .5rem 0 .3rem; }
 .status[data-tone="captured"], .status[data-tone="locked"] { color: var(--danger); }
 .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.8rem, 1fr)); gap: .5rem; }
@@ -34,7 +33,6 @@
 .key::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: .3rem; vertical-align: -1px; }
 .key-order::before { background: var(--danger); clip-path: polygon(0 35%, 55% 35%, 55% 10%, 100% 50%, 55% 90%, 55% 65%, 0 65%); }
 .key-danger::before { background: repeating-linear-gradient(45deg, var(--danger) 0 2px, transparent 2px 5px); border: 1px solid var(--danger); }
-.key-guess::before { border: 2px dashed var(--guess); border-radius: 50%; }
 .key-exit::before { background: var(--goal); border: 2px solid var(--ink); }
 
 @media (min-width: 52rem) {
@@ -66,10 +64,6 @@
 .order-line { stroke: var(--danger); stroke-width: 13; stroke-linecap: round; }
 .arrow-head { fill: var(--danger); }
 .order-hold { fill: none; stroke: var(--danger); stroke-width: 6; }
-.ghost { fill: none; stroke: var(--guess); stroke-width: 6; stroke-dasharray: 11 9; animation: march 1.4s linear infinite; }
-.ghost-label { font: 800 26px var(--mono); fill: var(--guess); text-anchor: middle; paint-order: stroke; stroke: var(--paper-2); stroke-width: 7; }
-.route { fill: none; stroke: var(--guess); stroke-width: 7; stroke-dasharray: 6 14; stroke-linecap: round; }
-@keyframes march { to { stroke-dashoffset: -40; } }
 .echo-ring { fill: none; stroke: var(--echo); stroke-width: 4; }
 .echo-reach { fill: var(--echo); }
 .echo-count { font: 800 30px var(--mono); fill: var(--echo); paint-order: stroke; stroke: var(--paper-2); stroke-width: 7; }

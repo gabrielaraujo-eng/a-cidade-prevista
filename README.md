@@ -1,4 +1,4 @@
-# A Cidade Prevista — protótipo
+# A Cidade Prevista — protótipo 1.1
 
 > **Este repositório contém apenas um protótipo jogável, não o jogo completo.**
 > No momento, somente as salas 1 (Limiar), 2 (Rota Gravada) e 5 (Sinal Falso) estão implementadas. As outras salas ainda não foram desenvolvidas.
@@ -15,7 +15,11 @@ Depois, acesse `http://localhost:8000`.
 
 ## O que este protótipo testa
 
-Um puzzle tático em turnos no qual o jogador tenta escapar de uma máquina que anuncia suas ações e prevê movimentos. O foco aqui é experimentar o núcleo da mecânica; a apresentação visual ainda é provisória e pode mudar.
+Um puzzle tático em turnos no qual o jogador tenta escapar de uma máquina que anuncia suas ações e aprende seus hábitos. A previsão exata do próximo movimento fica oculta: a máquina ainda a calcula internamente para aprender, mas a interface não revela a casa prevista. A apresentação visual ainda é provisória e pode mudar.
+
+## Versões
+
+Esta é a versão 1.1 do protótipo. A versão inicial 1.0 está arquivada em [`versoes-antigas/a-cidade-prevista1.0`](versoes-antigas/a-cidade-prevista1.0/). Nesta iteração, a máquina também avalia quantas saídas seguras restam e quão perto o segundo perseguidor pode dar apoio; esses fatores ganham peso conforme a dificuldade aumenta.
 
 ## Testes automatizados
 

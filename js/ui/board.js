@@ -103,7 +103,6 @@ export function createBoard(room, { onCell, onHover }) {
         svg('rect', { x: x(c) + 3, y: y(c) + 3, width: S - 6, height: S - 6, class: 'danger' }, dangerLayer);
       }
       drawOrder(plan.order, state);
-      drawPrediction(plan, state);
     }
 
     for (const c of targets || []) {
@@ -132,18 +131,6 @@ export function createBoard(room, { onCell, onHover }) {
     const [x2, y2] = mid(order.to);
     const dx = Math.sign(x2 - x1), dy = Math.sign(y2 - y1);
     svg('line', { x1: x1 + dx * 36, y1: y1 + dy * 36, x2: x2 + dx * 6, y2: y2 + dy * 6, class: 'order-line', 'marker-end': 'url(#arrow)' }, planLayer);
-  }
-
-  function drawPrediction(plan, state) {
-    if (plan.route?.length) {
-      const points = [state.p, ...plan.route].map((c) => mid(c).join(',')).join(' ');
-      svg('polyline', { points, class: 'route' }, planLayer);
-    }
-    const a = plan.prediction;
-    const at = a.type === 'move' ? a.to : state.p;
-    const [cx, cy] = mid(at);
-    svg('circle', { cx, cy, r: 36, class: 'ghost' }, planLayer);
-    svg('text', { x: cx - 31, y: cy - 27, class: 'ghost-label' }, planLayer).textContent = a.type === 'echo' ? 'eco?' : '?';
   }
 
   function drawPreview(action, state, order) {

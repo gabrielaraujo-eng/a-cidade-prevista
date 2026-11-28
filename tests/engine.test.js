@@ -4,6 +4,7 @@ import { parseRoom, initialState } from '../js/game/state.js';
 import { applyTurn, machineOrders, playerActions, orderKey, actionKey } from '../js/game/rules.js';
 import { chooseOrder } from '../js/ai/search.js';
 import { LEVELS, LEVEL_IDS } from '../js/ai/difficulty.js';
+import { analyze, evaluate } from '../js/ai/evaluate.js';
 import { createProfile, observe, habitRoute, confidence } from '../js/ai/profile.js';
 import { ROOMS } from '../js/rooms/index.js';
 import { hasty, reseed, play } from '../tools/bots.mjs';
@@ -28,8 +29,25 @@ test('mesmo estado, perfil e nível geram a mesma decisão', () => {
       const a = chooseOrder(room, initialState(room), LEVELS[level], createProfile());
       const b = chooseOrder(room, initialState(room), LEVELS[level], createProfile());
       assert.deepEqual([a.order, a.reason, a.prediction], [b.order, b.reason, b.prediction]);
+      assert.ok(a.prediction && ['move', 'wait', 'echo'].includes(a.prediction.type));
     }
   }
+});
+
+test('a avaliação considera saídas seguras e apoio do segundo perseguidor', () => {
+  const room = parseRoom({ id: 'coordenação', lock: 20, map: [
+    '#########', '#.......#', '#P.....X#', '#..H.H..#', '#.......#', '#########',
+  ] });
+  const open = initialState(room);
+  const closing = { ...open, u: [room.w + 2, 2 * room.w + 4] };
+  assert.equal(analyze(room, open).safeMoves, 3);
+  assert.equal(analyze(room, closing).safeMoves, 1);
+  assert.equal(analyze(room, open).support, 5);
+  assert.equal(analyze(room, closing).support, 3);
+
+  const base = { route: 0, chase: 0, slack: 0, space: 0, guard: 0 };
+  assert.ok(evaluate(room, closing, { ...base, mobility: 1 }) > evaluate(room, open, { ...base, mobility: 1 }));
+  assert.ok(evaluate(room, closing, { ...base, support: 1 }) > evaluate(room, open, { ...base, support: 1 }));
 });
 
 test('o cache não muda a decisão', () => {

@@ -9,6 +9,8 @@ export const REASONS = {
   route: 'Cortando sua rota',
   guard: 'Protegendo a saída',
   space: 'Reduzindo seu espaço',
+  mobility: 'Fechando opções seguras',
+  support: 'Coordenando perseguidores',
   chase: 'Aproximando',
   hold: 'Mantendo posição',
   adjust: 'Reposicionando',
@@ -23,8 +25,10 @@ export function explain(room, s, order, reply, ctx) {
   const a = analyze(room, applyTurn(room, s, reply, order).state);
   const b = analyze(room, applyTurn(room, s, reply, { type: 'hold' }).state);
   const far = (d) => (d < 0 ? 99 : d);
-  if (far(a.exitDist) > far(b.exitDist)) return 'route';
   if (ctx.weights.guard && a.guard > b.guard) return 'guard';
+  if (ctx.weights.mobility && a.safeMoves < b.safeMoves) return 'mobility';
+  if (ctx.weights.support && a.support < b.support) return 'support';
+  if (far(a.exitDist) > far(b.exitDist)) return 'route';
   if (ctx.weights.space && a.space < b.space) return 'space';
   if (a.nearest < b.nearest) return 'chase';
   return 'adjust';

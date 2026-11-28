@@ -30,7 +30,6 @@ input[type="checkbox"], input[type="radio"] { width: 1.15rem; height: 1.15rem; a
 .s-unit { background: var(--danger); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .s-order { background: var(--danger); clip-path: polygon(0 38%, 60% 38%, 60% 15%, 100% 50%, 60% 85%, 60% 62%, 0 62%); }
 .s-danger { background: repeating-linear-gradient(45deg, var(--danger) 0 3px, transparent 3px 8px); border: 1.5px solid var(--danger); }
-.s-guess { border: 3px dashed var(--guess); border-radius: 50%; }
 .s-echo { border-radius: 50%; background: repeating-radial-gradient(circle, var(--echo) 0 2px, transparent 2px 6px); }
 .s-exit { border: 4px solid var(--ink); background: var(--goal); }
 .author { font-size: 1.5rem; font-weight: 700; }
