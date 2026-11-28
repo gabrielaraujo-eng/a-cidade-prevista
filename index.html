@@ -3,19 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A Cidade Prevista</title>
-  <meta name="description" content="Puzzle tático em turnos contra uma máquina que tenta antecipar você.">
-  <link rel="icon" href="data:,">
+  <title>A Cidade Prevista — jogo de puzzle tático por turnos</title>
+  <meta name="description" content="Jogue A Cidade Prevista: um puzzle tático por turnos com 10 salas, quatro níveis de dificuldade e uma máquina que aprende seus hábitos.">
+  <meta name="keywords" content="A Cidade Prevista, puzzle tático, jogo de estratégia por turnos, jogo de puzzle, inteligência artificial em jogos, jogo de navegador, puzzle estratégico">
+  <meta name="author" content="Gabriel Lúcio de Araújo">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#e9e5d9">
+  <link rel="canonical" href="https://gabrielaraujo-eng.github.io/a-cidade-prevista/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gabriel Lucio Games">
+  <meta property="og:url" content="https://gabrielaraujo-eng.github.io/a-cidade-prevista/">
+  <meta property="og:title" content="A Cidade Prevista — jogo de puzzle tático por turnos">
+  <meta property="og:description" content="Escape por 10 salas em um puzzle tático por turnos. Leia as ordens anunciadas e tente superar uma máquina que aprende seus hábitos.">
+  <meta property="og:image" content="https://gabrielaraujo-eng.github.io/a-cidade-prevista/assets/a-cidade-prevista-banner.png">
+  <meta property="og:image:secure_url" content="https://gabrielaraujo-eng.github.io/a-cidade-prevista/assets/a-cidade-prevista-banner.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Captura real da sala Limiar: tabuleiro tático quadriculado, perseguidor, saída e painel com a próxima ordem da máquina.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Cidade Prevista — jogo de puzzle tático por turnos">
+  <meta name="twitter:description" content="Escape por 10 salas. A máquina anuncia suas ordens e aprende seus hábitos — tente sair da previsão.">
+  <meta name="twitter:image" content="https://gabrielaraujo-eng.github.io/a-cidade-prevista/assets/a-cidade-prevista-banner.png">
+  <meta name="twitter:image:alt" content="Captura real do tabuleiro e da interface de A Cidade Prevista, na sala Limiar.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "A Cidade Prevista",
+    "description": "Puzzle tático por turnos em que uma máquina anuncia suas ordens, aprende hábitos do jogador e tenta prever suas ações em uma campanha de 10 salas.",
+    "url": "https://gabrielaraujo-eng.github.io/a-cidade-prevista/",
+    "image": "https://gabrielaraujo-eng.github.io/a-cidade-prevista/assets/a-cidade-prevista-banner.png",
+    "genre": ["Puzzle", "Estratégia tática"],
+    "gamePlatform": "Navegador web",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Qualquer sistema com navegador moderno",
+    "inLanguage": "pt-BR",
+    "playMode": "SinglePlayer",
+    "isAccessibleForFree": true,
+    "author": {
+      "@type": "Person",
+      "name": "Gabriel Lúcio de Araújo",
+      "url": "https://github.com/gabrielaraujo-eng"
+    }
+  }
+  </script>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/screens.css">
   <link rel="stylesheet" href="css/board.css">
+  <link rel="stylesheet" href="css/seo.css">
 </head>
 <body>
   <main id="app">
     <section data-screen="panel"></section>
     <section data-screen="game" class="game" hidden></section>
   </main>
-  <noscript>Este jogo precisa de JavaScript.</noscript>
+  <footer class="seo-about" aria-labelledby="seo-about-title">
+    <p class="seo-kicker">Arquivo urbano / ficha do jogo</p>
+    <h2 id="seo-about-title">A Cidade Prevista: puzzle tático por turnos</h2>
+    <p>A Cidade Prevista é um jogo de estratégia para navegador sobre escapar de uma cidade que tenta antecipar cada movimento. Em cada turno, a máquina anuncia a ordem que executará depois da sua ação; você precisa planejar uma rota e sair da previsão.</p>
+    <div class="seo-about-grid">
+      <section>
+        <h3>Leia a cidade, escolha a jogada</h3>
+        <p>Explore uma campanha de 10 salas com quatro níveis de dificuldade. Evite perseguidores e zonas de captura, alcance a saída e use o tabuleiro para entender o que pode acontecer em seguida.</p>
+      </section>
+      <section>
+        <h3>Uma campanha de puzzle tático</h3>
+        <p>As salas introduzem eclusas, sentinelas, feixes, sensores, objetivos, iscas e quadras móveis. As regras são as mesmas para você e para a máquina, que aprende padrões das suas tentativas.</p>
+      </section>
+    </div>
+    <p class="seo-credit">Conceito e criação: <a href="https://github.com/gabrielaraujo-eng">Gabriel Lúcio de Araújo</a>.</p>
+  </footer>
+  <noscript>Este jogo precisa de JavaScript. Consulte o <a href="https://github.com/gabrielaraujo-eng/a-cidade-prevista">repositório do jogo</a> para mais informações.</noscript>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

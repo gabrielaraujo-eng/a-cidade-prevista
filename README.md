@@ -1,6 +1,6 @@
 # A Cidade Prevista — campanha 1.2
 
-> **Campanha jogável de dez salas.** As dez salas da planta estão implementadas; a apresentação visual continua deliberadamente próxima do protótipo.
+> **Campanha jogável de dez salas.** Explore uma planta tática em papel, com quatro níveis de dificuldade e uma máquina que tenta antecipar suas escolhas.
 
 ## Testar localmente
 
@@ -33,7 +33,7 @@ npm run verify
 
 ## GitHub Pages
 
-Este repositório está preparado para hospedagem estática, com `index.html` na raiz e `.nojekyll`. O GitHub Pages **ainda não foi ativado**. A publicação depende de autorização e configuração manual do proprietário em **Settings → Pages**.
+O jogo está publicado no [GitHub Pages](https://gabrielaraujo-eng.github.io/a-cidade-prevista/). O site estático inclui metadados Open Graph e Twitter Cards, dados estruturados, favicon, banner social, `robots.txt` e `sitemap.xml`.
 
 ## Créditos
 

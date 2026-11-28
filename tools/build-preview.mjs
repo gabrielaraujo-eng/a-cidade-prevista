@@ -33,7 +33,7 @@ function bundle(entry) {
 }
 
 const safe = (js) => js.replace(/<\/script/gi, '<\\/script');
-const css = ['base', 'screens', 'board'].map((n) => readFileSync(join(root, `css/${n}.css`), 'utf8')).join('\n');
+const css = ['base', 'screens', 'board', 'seo'].map((n) => readFileSync(join(root, `css/${n}.css`), 'utf8')).join('\n');
 const worker = JSON.stringify(bundle('js/ai/worker.js'));
 const html = readFileSync(join(root, 'index.html'), 'utf8')
   .replace(/\s*<link rel="stylesheet"[^>]*>/g, '')

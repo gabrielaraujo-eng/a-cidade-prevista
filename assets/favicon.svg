@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>A Cidade Prevista</title>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="5" fill="#f6f3ea" stroke="#14313a" stroke-width="3"/>
+  <path d="M22 3v58M42 3v58M3 22h58M3 42h58" fill="none" stroke="#14313a" stroke-opacity=".2" stroke-width="1.5"/>
+  <rect x="22.8" y="3.5" width="18.4" height="18.4" fill="#e8a21a" stroke="#14313a" stroke-width="2"/>
+  <path d="m26.5 16 5-5 5 5m-10-3.5 5-5 5 5" fill="none" stroke="#14313a" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="m52 23 9 9-9 9-9-9z" fill="#b93418" stroke="#14313a" stroke-width="2"/>
+  <circle cx="52" cy="32" r="4.7" fill="#f6f3ea"/>
+  <circle cx="52" cy="32" r="2" fill="#14313a"/>
+  <circle cx="32" cy="52" r="8" fill="#f6f3ea" stroke="#14313a" stroke-width="4"/>
+  <circle cx="32" cy="52" r="3" fill="#14313a"/>
+</svg>

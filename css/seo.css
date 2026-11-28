@@ -1,0 +1,46 @@
+/* Ficha pública do jogo: conteúdo indexável fora da área interativa. */
+.seo-about {
+  max-width: 66rem;
+  margin: 2rem auto 3rem;
+  padding: 1.1rem 16px 1.75rem;
+  border-top: 1px solid rgb(20 49 58 / .22);
+  color: var(--ink);
+}
+.seo-kicker {
+  margin: 0 0 .4rem;
+  color: var(--echo);
+  font: 700 .68rem/1.4 var(--mono);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.seo-about h2 {
+  margin: 0 0 .65rem;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+.seo-about > p:not(.seo-kicker, .seo-credit) {
+  max-width: 62rem;
+  color: var(--ink-soft);
+}
+.seo-about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: .9rem;
+}
+.seo-about-grid section {
+  min-width: 0;
+  padding: .7rem .8rem;
+  border-left: 3px solid var(--echo);
+  background: rgb(255 255 255 / .28);
+}
+.seo-about-grid h3 {
+  margin: 0 0 .3rem;
+  font-size: 1rem;
+}
+.seo-about-grid p { margin: 0; color: var(--ink-soft); font-size: .9rem; }
+.seo-credit { margin-top: .75rem; font-size: .85rem; }
+
+@media (max-width: 45rem) {
+  .seo-about { margin: 1.25rem 12px 2rem; padding: .9rem 4px 1.25rem; }
+  .seo-about-grid { grid-template-columns: 1fr; }
+}

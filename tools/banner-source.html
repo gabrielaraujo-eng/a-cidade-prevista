@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>A Cidade Prevista — banner social</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; }
+  body {
+    display: grid; place-items: center; color: #14313a;
+    background-color: #e9e5d9;
+    background-image: radial-gradient(ellipse at 15% 0%, rgb(255 255 255 / .72), transparent 32rem),
+      linear-gradient(rgb(20 49 58 / .075) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(20 49 58 / .075) 1px, transparent 1px);
+    background-size: auto, 28px 28px, 28px 28px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { position: relative; width: 1132px; height: 562px; padding: 48px 44px; border: 1px solid rgb(20 49 58 / .25); background: #f6f3ea; box-shadow: 0 12px 28px rgb(12 34 39 / .2); }
+  main::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: linear-gradient(90deg, #e8a21a 0 76px, #14313a 76px 100%); }
+  .layout { display: grid; grid-template-columns: 390px 1fr; gap: 24px; align-items: center; height: 100%; }
+  .eyebrow { margin: 0 0 42px; color: #0a6e7c; font: 700 13px/1.4 ui-monospace, monospace; letter-spacing: 1.4px; text-transform: uppercase; }
+  h1 { margin: 0; font: 700 59px/.99 Georgia, "Times New Roman", serif; letter-spacing: -2.2px; }
+  h1 span { display: block; }
+  .rule { width: 100%; margin: 22px 0 19px; border: 0; border-top: 1px solid rgb(20 49 58 / .4); }
+  .tagline { margin: 0; padding: 3px 0 3px 14px; border-left: 4px solid #e8a21a; color: #4a626a; font-size: 19px; line-height: 1.45; }
+  .facts { margin-top: 36px; color: #14313a; font: 700 14px/1.6 ui-monospace, monospace; letter-spacing: .4px; }
+  .facts span { display: block; color: #0a6e7c; font-size: 12px; letter-spacing: 1.2px; }
+  figure { margin: 0; }
+  .frame { padding: 10px; border: 1px solid rgb(20 49 58 / .35); background: linear-gradient(145deg, #fff, #cfc9b8); box-shadow: 0 12px 26px rgb(12 34 39 / .2); }
+  .frame img { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 14px; color: #0a6e7c; font: 700 12px/1.4 ui-monospace, monospace; letter-spacing: 1.1px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<main>
+  <div class="layout">
+    <section>
+      <p class="eyebrow">Arquivo urbano / jogo de navegador</p>
+      <h1><span>A CIDADE</span><span>PREVISTA</span></h1>
+      <hr class="rule">
+      <p class="tagline">A cidade anuncia o que fará.<br>Escape da previsão.</p>
+      <p class="facts">PUZZLE TÁTICO EM TURNOS<span>10 SALAS · 4 NÍVEIS</span></p>
+    </section>
+    <figure>
+      <div class="frame"><img src="../assets/a-cidade-prevista-gameplay.png" alt="Captura real do jogo na sala Limiar"></div>
+      <figcaption>Captura real do jogo / Setor 01 · Limiar</figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>
