@@ -1,0 +1,104 @@
+.game { max-width: 66rem; margin: 0 auto; padding: .75rem 16px 2rem; }
+.hud { display: flex; justify-content: space-between; gap: .75rem; align-items: flex-start; flex-wrap: wrap; }
+.hud h1 { font-size: 1.35rem; margin: .3rem 0 0; }
+.hud p { margin: .15rem 0; font-size: .9rem; }
+.hud-buttons { display: flex; gap: .5rem; }
+.play { display: grid; gap: .75rem; margin-top: .75rem; }
+.board-wrap { display: flex; justify-content: center; align-items: flex-start; }
+.board { width: 100%; max-height: 72vh; user-select: none; -webkit-tap-highlight-color: transparent; }
+.side { min-width: 0; }
+.meters { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-family: var(--mono); font-size: .85rem; }
+.meters p { margin: 0; }
+.lock-bar { display: flex; gap: 2px; width: 100%; height: 10px; margin-top: .3rem; }
+.lock-bar i { flex: 1; border: 1px solid var(--ink-soft); }
+.lock-bar i.on { background: var(--ink); border-color: var(--ink); }
+.lock-bar[data-level="Atento"] i.on { background: #9a6500; border-color: #9a6500; }
+.lock-bar[data-level="Crítico"] i.on { background: var(--danger); border-color: var(--danger); }
+.machine { border: 2px solid var(--ink); background: var(--paper-2); padding: .55rem .75rem; margin-top: .6rem; }
+.machine h2 { margin: 0; font: 700 .68rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); }
+.machine p { margin: .1rem 0; min-height: 1.45em; }
+.order-text { font-weight: 700; color: var(--danger); }
+.reason { font-size: .9rem; }
+.guess { font-size: .9rem; color: var(--guess); }
+.status { font-weight: 600; min-height: 2.9em; margin: .5rem 0 .3rem; }
+.status[data-tone="captured"], .status[data-tone="locked"] { color: var(--danger); }
+.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.8rem, 1fr)); gap: .5rem; }
+.info:empty { display: none; }
+.info { border-left: 4px solid var(--echo); padding-left: .6rem; font-size: .92rem; }
+.note { font-size: .92rem; min-height: 2.9em; }
+.record-found { border: 2px dashed var(--ink); padding: .5rem .6rem; }
+.history { font-size: .85rem; }
+.history summary { cursor: pointer; min-height: 32px; }
+.log { list-style: none; padding: 0; margin: .3rem 0; }
+.legend { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .8rem; }
+.key::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: .3rem; vertical-align: -1px; }
+.key-order::before { background: var(--danger); clip-path: polygon(0 35%, 55% 35%, 55% 10%, 100% 50%, 55% 90%, 55% 65%, 0 65%); }
+.key-danger::before { background: repeating-linear-gradient(45deg, var(--danger) 0 2px, transparent 2px 5px); border: 1px solid var(--danger); }
+.key-guess::before { border: 2px dashed var(--guess); border-radius: 50%; }
+.key-exit::before { background: var(--goal); border: 2px solid var(--ink); }
+
+@media (min-width: 52rem) {
+  .play { grid-template-columns: minmax(0, 1fr) 21rem; gap: 1.5rem; }
+  .board { max-height: calc(100vh - 8.5rem); }
+}
+
+/* Peças do tabuleiro */
+.street { fill: var(--paper-2); stroke: rgb(20 49 58 / .2); stroke-width: 2; }
+.lot { fill: var(--lot); }
+.block-shadow { fill: rgb(20 49 58 / .5); }
+.block { fill: var(--block); stroke: var(--ink); stroke-width: 3; }
+.block-line { stroke: var(--ink); stroke-width: 2; opacity: .45; fill: none; }
+.coord { font: 600 20px var(--mono); fill: var(--ink-soft); text-anchor: middle; }
+.exit rect { fill: var(--goal); stroke: var(--ink); stroke-width: 6; }
+.exit path, .record path { fill: none; stroke: var(--ink); stroke-width: 6; }
+.record path { fill: var(--paper-2); stroke-width: 4; }
+.hatch-line { fill: var(--danger); opacity: .42; }
+.danger { fill: url(#hatch); stroke: var(--danger); stroke-width: 2.5; }
+.unit, .player { transition: transform .22s ease-out; }
+.unit-body { fill: var(--danger); stroke: var(--ink); stroke-width: 4; }
+.unit-eye { fill: var(--paper-2); }
+.unit-pupil { fill: var(--ink); }
+.unit-id { font: 700 24px var(--mono); fill: var(--ink); }
+.unit.captor .unit-body { stroke: var(--ink); stroke-width: 10; animation: blink .5s 3; }
+@keyframes blink { 50% { opacity: .35; } }
+.player-ring { fill: var(--paper-2); stroke: var(--ink); stroke-width: 9; }
+.player-core { fill: var(--ink); }
+.order-line { stroke: var(--danger); stroke-width: 13; stroke-linecap: round; }
+.arrow-head { fill: var(--danger); }
+.order-hold { fill: none; stroke: var(--danger); stroke-width: 6; }
+.ghost { fill: none; stroke: var(--guess); stroke-width: 6; stroke-dasharray: 11 9; animation: march 1.4s linear infinite; }
+.ghost-label { font: 800 26px var(--mono); fill: var(--guess); text-anchor: middle; paint-order: stroke; stroke: var(--paper-2); stroke-width: 7; }
+.route { fill: none; stroke: var(--guess); stroke-width: 7; stroke-dasharray: 6 14; stroke-linecap: round; }
+@keyframes march { to { stroke-dashoffset: -40; } }
+.echo-ring { fill: none; stroke: var(--echo); stroke-width: 4; }
+.echo-reach { fill: var(--echo); }
+.echo-count { font: 800 30px var(--mono); fill: var(--echo); paint-order: stroke; stroke: var(--paper-2); stroke-width: 7; }
+.target { fill: none; stroke: var(--ink-soft); stroke-width: 3; stroke-dasharray: 3 8; }
+.target-echo { stroke: var(--echo); stroke-width: 6; stroke-dasharray: none; }
+.preview { fill: none; stroke: var(--ink); stroke-width: 7; }
+.preview-core { fill: var(--ink); }
+.preview.captured, .preview.locked { stroke: var(--danger); stroke-width: 12; }
+.preview-core.captured, .preview-core.locked { fill: var(--danger); }
+.preview-unit { fill: none; stroke: var(--danger); stroke-width: 5; stroke-dasharray: 8 6; }
+.cursor { fill: none; stroke: var(--guess); stroke-width: 8; }
+.hit { fill: transparent; cursor: pointer; }
+.hit:hover { fill: rgb(20 49 58 / .07); }
+
+/* Celular em pé: tabuleiro e ações precisam caber na mesma tela. */
+@media (max-width: 51.99rem) {
+  .game { padding: .4rem 12px 1.5rem; }
+  .hud { flex-wrap: nowrap; align-items: center; }
+  .hud-title { min-width: 0; }
+  .hud .stamp, .hud-title p { display: none; }
+  .hud h1 { font-size: 1.05rem; margin: 0; }
+  .hud-buttons button { padding: .35rem .6rem; font-size: .9rem; }
+  .play { gap: .35rem; margin-top: .35rem; }
+  .board { max-height: max(20rem, calc(100vh - 21.5rem)); max-height: max(20rem, calc(100dvh - 21.5rem)); }
+  .lock-bar { height: 7px; margin-top: .1rem; }
+  .machine { margin-top: .35rem; padding: .3rem .6rem; }
+  .machine h2 { display: none; }
+  .machine p { font-size: .86rem; line-height: 1.3; min-height: 1.3em; }
+  .status { font-size: .9rem; line-height: 1.3; min-height: 2.6em; margin: .3rem 0; }
+  .actions { grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+  .actions button { padding: .35rem; font-size: .92rem; }
+}
