@@ -1,5 +1,12 @@
 # A Cidade Prevista — campanha 1.2
 
+<p align="center">
+  <a href="https://gabrielaraujo-eng.github.io/a-cidade-prevista/">
+    <img src="./assets/a-cidade-prevista-banner.png" alt="Banner do jogo A Cidade Prevista" width="100%" />
+  </a>
+</p>
+<p align="center"><strong><a href="https://gabrielaraujo-eng.github.io/a-cidade-prevista/">▶ Jogar A Cidade Prevista</a></strong></p>
+
 > **Campanha jogável de dez salas.** Explore uma planta tática em papel, com quatro níveis de dificuldade e uma máquina que tenta antecipar suas escolhas.
 
 ## Testar localmente
