@@ -10,7 +10,7 @@ export function createSolver(room, maxStates = 6_000_000) {
 
   function canWin(s, turns) {
     if (turns <= 0) return false;
-    if (room.dist[s.p][room.exit] > turns) return false;
+    if (!room.objectiveMask && room.dist[s.p][room.exit] > turns) return false;
     const key = stateKey({ ...s, lk: 0 });
     if (win.has(key) && win.get(key) <= turns) return true;
     if (lose.has(key) && lose.get(key) >= turns) return false;
@@ -35,7 +35,8 @@ export function createSolver(room, maxStates = 6_000_000) {
     }
     return null;
   }
-  const rank = (s, a) => (a.type === 'echo' ? 100 : room.dist[a.type === 'move' ? a.to : s.p][room.exit]);
+  const rank = (s, a) => a.type === 'echo' ? 100
+    : room.dist[a.type === 'move' || a.type === 'push' ? a.to : s.p][room.exit];
 
   return { canWin, bestAction, get visits() { return visits; } };
 }

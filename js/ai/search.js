@@ -91,7 +91,7 @@ function createSearcher(room, level, useCache) {
   function orderActions(s, actions) {
     const score = (a) => {
       if (a.type === 'echo') return -50;
-      const to = a.type === 'move' ? a.to : s.p;
+      const to = a.type === 'move' || a.type === 'push' ? a.to : s.p;
       let near = 99;
       for (const q of s.u) near = Math.min(near, room.dist[q][to]);
       return Math.min(near, 4) * 3 - room.dist[to][room.exit];
@@ -224,5 +224,4 @@ function predictReply(search, room, state, order, level, profile, w, reached) {
   });
   return actions[best];
 }
-
 

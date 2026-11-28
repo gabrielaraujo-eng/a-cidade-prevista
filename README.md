@@ -1,7 +1,6 @@
-# A Cidade Prevista — protótipo 1.1
+# A Cidade Prevista — campanha 1.2
 
-> **Este repositório contém apenas um protótipo jogável, não o jogo completo.**
-> No momento, somente as salas 1 (Limiar), 2 (Rota Gravada) e 5 (Sinal Falso) estão implementadas. As outras salas ainda não foram desenvolvidas.
+> **Campanha jogável de dez salas.** As dez salas da planta estão implementadas; a apresentação visual continua deliberadamente próxima do protótipo.
 
 ## Testar localmente
 
@@ -13,13 +12,13 @@ python3 -m http.server 8000
 
 Depois, acesse `http://localhost:8000`.
 
-## O que este protótipo testa
+## O que o jogo oferece
 
-Um puzzle tático em turnos no qual o jogador tenta escapar de uma máquina que anuncia suas ações e aprende seus hábitos. A previsão exata do próximo movimento fica oculta: a máquina ainda a calcula internamente para aprender, mas a interface não revela a casa prevista. A apresentação visual ainda é provisória e pode mudar.
+Um puzzle tático em turnos no qual o jogador tenta escapar de uma máquina que anuncia suas ações e aprende seus hábitos. A previsão exata do próximo movimento fica oculta. Ao longo das salas entram eclusas, sentinelas e feixes, sensores, objetivos múltiplos, iscas e quadras empurráveis; cada mecânica usa as mesmas regras no jogo, na busca da máquina e no verificador.
 
 ## Versões
 
-Esta é a versão 1.1 do protótipo. A versão inicial 1.0 está arquivada em [`versoes-antigas/a-cidade-prevista1.0`](versoes-antigas/a-cidade-prevista1.0/). Nesta iteração, a máquina também avalia quantas saídas seguras restam e quão perto o segundo perseguidor pode dar apoio; esses fatores ganham peso conforme a dificuldade aumenta.
+Esta é a versão 1.2. A versão inicial 1.0 está arquivada em [`versoes-antigas/a-cidade-prevista1.0`](versoes-antigas/a-cidade-prevista1.0/); a 1.1 permanece no histórico do Git. Os quatro níveis e seus orçamentos de busca não foram aumentados nesta atualização.
 
 ## Testes automatizados
 

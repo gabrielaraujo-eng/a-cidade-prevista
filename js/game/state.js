@@ -1,28 +1,37 @@
-// Leitura de salas, geometria da grade e estado inicial.
+// Leitura das salas, geometria e estado completo das mecânicas da campanha.
 export const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]]; // cima, direita, baixo, esquerda
 
-// Legenda do mapa: . piso  # parede  P início  X saída  H Perseguidor  r registro
+const TOKENS = new Set(['#', '.', 'P', 'X', 'H', 'r', 'D', 'S', 'K', 'T', 'B', 'V', 'F']);
+
 export function parseRoom(def) {
   const h = def.map.length;
   const w = def.map[0].length;
   const size = w * h;
   const walls = new Uint8Array(size);
-  const units = [];
+  const units = [], doors = [], switches = [], objectives = [], sensors = [], blocks = [], sentinels = [], decoys = [];
   let start = -1, exit = -1, record = -1;
 
   def.map.forEach((row, y) => {
     if (row.length !== w) throw new Error(`Sala ${def.id}: linhas com larguras diferentes`);
     [...row].forEach((ch, x) => {
       const c = y * w + x;
+      if (!TOKENS.has(ch)) throw new Error(`Sala ${def.id}: símbolo desconhecido ${ch}`);
       if (ch === '#') walls[c] = 1;
       else if (ch === 'P') start = c;
       else if (ch === 'X') exit = c;
       else if (ch === 'H') units.push(c);
       else if (ch === 'r') record = c;
-      else if (ch !== '.') throw new Error(`Sala ${def.id}: símbolo desconhecido ${ch}`);
+      else if (ch === 'D') doors.push(c);
+      else if (ch === 'S') switches.push(c);
+      else if (ch === 'K') objectives.push(c);
+      else if (ch === 'T') sensors.push(c);
+      else if (ch === 'B') blocks.push(c);
+      else if (ch === 'V') sentinels.push(c);
+      else if (ch === 'F') decoys.push(c);
     });
   });
   if (start < 0 || exit < 0) throw new Error(`Sala ${def.id}: falta início ou saída`);
+  if (objectives.length > 30 || sensors.length > 30) throw new Error(`Sala ${def.id}: quantidade de marcadores excede o limite`);
 
   const neighbors = [];
   for (let c = 0; c < size; c++) {
@@ -37,7 +46,7 @@ export function parseRoom(def) {
     neighbors.push(list);
   }
 
-  // Distâncias entre todas as casas (só paredes bloqueiam), calculadas uma vez.
+  // Distâncias topológicas estáticas: usadas como heurística admissível da IA.
   const dist = [];
   for (let from = 0; from < size; from++) {
     const d = new Uint8Array(size).fill(255);
@@ -53,19 +62,44 @@ export function parseRoom(def) {
     dist.push(d);
   }
 
-  return { ...def, w, h, size, walls, neighbors, dist, start, exit, recordCell: record, unitStarts: units };
+  const objectiveBits = new Map(objectives.map((c, i) => [c, 1 << i]));
+  const sensorBits = new Map(sensors.map((c, i) => [c, 1 << i]));
+  const doorSet = new Set(doors), switchSet = new Set(switches);
+  const sentinelDirs = sentinels.map((_, i) => def.sentryDirections?.[i] ?? 1);
+  if (sentinelDirs.some((d) => !Number.isInteger(d) || d < 0 || d > 3)) throw new Error(`Sala ${def.id}: orientação de sentinela inválida`);
+
+  return {
+    ...def, w, h, size, walls, neighbors, dist, start, exit, recordCell: record, unitStarts: units,
+    doorCells: doors, doorSet, switchCells: switches, switchSet,
+    objectiveCells: objectives, objectiveBits, objectiveMask: (1 << objectives.length) - 1,
+    sensorCells: sensors, sensorBits, blockStarts: blocks, sentinelStarts: sentinels,
+    sentinelDirs, decoyCells: decoys,
+  };
 }
 
 export function initialState(room) {
   return {
     p: room.start,
     u: room.unitStarts.slice(),
-    ec: -1,               // casa do Eco ativo
-    el: 0,                // ordens que ainda obedecem ao Eco
-    ch: room.echo || 0,   // cargas restantes
-    lk: 0,                // medidor de Bloqueio
-    status: 'play',       // play | won | captured | locked
+    ec: -1,                // célula do Eco
+    el: 0,                 // ordens restantes do Eco
+    ch: room.echo || 0,    // cargas restantes
+    lk: 0,                 // turnos de Bloqueio consumidos
+    d: room.doorsInitiallyOpen ? 1 : 0,
+    o: 0,                  // objetivos coletados (bitmask)
+    b: room.blockStarts.slice(),
+    al: 0,                 // ativações de sensores
+    tr: 0,                 // sensores já disparados
+    sd: room.sentinelDirs.slice(),
+    fc: -1,                // trilha falsa ativa
+    fl: 0,                 // ordens restantes da isca
+    fx: false,             // isca já plantada nesta tentativa
+    pu: 0,                 // empurrões realizados
+    status: 'play',
   };
 }
 
-export const stateKey = (s) => `${s.p},${s.u.join('.')},${s.ec},${s.el},${s.ch},${s.lk}`;
+export const stateKey = (s) => [
+  s.p, s.u.join('.'), s.ec, s.el, s.ch, s.lk, s.d, s.o, s.b.join('.'), s.al,
+  s.tr, s.sd.join('.'), s.fc, s.fl, Number(s.fx), s.pu,
+].join(',');

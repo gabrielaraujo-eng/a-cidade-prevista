@@ -57,7 +57,7 @@ export function createScreens(app) {
           button('Como jogar', () => app.router.go('howto')),
           button('Configurações', () => app.router.go('settings')),
           button('Créditos', () => app.router.go('credits'))),
-        el('p', { class: 'small' }, 'Protótipo: salas 1, 2 e 5.'),
+        el('p', { class: 'small' }, 'Campanha completa: 10 salas, cada uma com uma regra própria.'),
         !storage.available && el('p', { class: 'warning' }, 'Este navegador bloqueou o armazenamento. O jogo funciona, mas o progresso não será salvo.'),
         storage.recovered && el('p', { class: 'warning' }, 'Os dados salvos estavam ilegíveis e foram reiniciados.'));
     },
@@ -73,7 +73,7 @@ export function createScreens(app) {
         const def = roomById(id);
         const number = el('span', { class: 'stamp' }, `Setor ${String(id).padStart(2, '0')}`);
         if (!def) {
-          return el('li', { class: 'sector unbuilt' }, number, el('b', {}, name), el('small', {}, 'Em obra: entra após o protótipo'));
+          return el('li', { class: 'sector unbuilt' }, number, el('b', {}, name), el('small', {}, 'Em obra'));
         }
         if (!isUnlocked(progress, id)) {
           return el('li', { class: 'sector locked' }, number, el('b', {}, name), el('small', {}, 'Bloqueado: vença a sala anterior'));
@@ -101,6 +101,8 @@ export function createScreens(app) {
           el('li', {}, 'O Bloqueio avança 1. Se encher, a sala fecha.')),
         el('h2', {}, 'Eco'),
         el('p', {}, 'Lance em linha reta, a até 3 casas, sem atravessar quadras. A ordem já anunciada não muda. Nas duas ordens seguintes, se algum Perseguidor a até 3 passos do sinal puder se aproximar, a máquina é obrigada a fazer um desses movimentos. Quem já está no sinal não sai dele enquanto durar.'),
+        el('h2', {}, 'Mecânicas das salas'),
+        el('p', {}, 'Painéis abrem eclusas. Sentinelas varrem 90° por turno, depois da ação da máquina; seus feixes não atravessam paredes, portas fechadas ou blocos. Sensores aceleram o Bloqueio e algumas salas exigem uma detecção controlada; núcleos podem ser objetivos obrigatórios; marcas falsas atraem perseguidores por quatro ordens; quadras móveis podem ser empurradas.'),
         el('h2', {}, 'Símbolos'),
         el('ul', { class: 'symbols' },
           item('s-player', 'Você:', 'círculo com anel.'),
@@ -108,7 +110,7 @@ export function createScreens(app) {
           item('s-order', 'Ordem:', 'seta cheia. Não muda depois de anunciada.'),
           item('s-danger', 'Captura:', 'hachura onde não se pode terminar este turno.'),
           item('s-echo', 'Eco:', 'anéis; os pontos mostram até onde ele é ouvido.'),
-          item('s-exit', 'Saída:', 'quadro com setas. Unidades não a ocupam.')),
+          item('s-exit', 'Saída:', 'quadro com setas. Unidades não a ocupam; pode exigir núcleos.')),
         el('h2', {}, 'Controles'),
         el('p', {}, 'Teclado: setas ou WASD movem; Espaço espera; Q usa o Eco (setas escolhem a casa); I inspeciona; Enter confirma; Esc cancela ou pausa; R reinicia.'),
         el('p', {}, 'Toque ou mouse: toque numa casa vizinha para mover e em você para esperar. Com a confirmação ligada, o primeiro toque mostra o resultado exato e o segundo confirma.'),
@@ -155,9 +157,9 @@ export function createScreens(app) {
         const best = Object.entries(app.data.progress.best[r.id] || {});
         return el('li', {}, `${r.name}: ${best.map(([l, t]) => `${LEVELS[l]?.name}, ${t} turnos`).join(' · ')}`);
       });
-      page(section, 'ending', 'Fim do protótipo',
+      page(section, 'ending', 'Fim da campanha',
         el('div', { class: 'unmapped', 'aria-hidden': 'true' }, Array.from({ length: 25 }, (_, i) => el('i', { style: `--n:${i}` }))),
-        el('p', {}, 'Três setores deixaram de obedecer à planta.'),
+        el('p', {}, 'Dez setores deixaram de obedecer à planta.'),
         el('ul', { class: 'plain' }, rows),
         el('div', { class: 'stack' },
           button('Mapa', () => app.router.go('map'), { class: 'primary', 'data-autofocus': true }),

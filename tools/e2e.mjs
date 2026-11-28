@@ -145,7 +145,7 @@ await page.keyboard.press('r'); await yourTurn(page);
 assert.equal(await page.locator('.meters b').first().textContent(), '1');
 done('tecla R reinicia');
 
-// Campanha do protótipo em cada nível (a recarga zera os hábitos, como no espelho do teste).
+// Campanha completa em cada nível (a recarga zera os hábitos, como no espelho do teste).
 for (const [levelId, keyboard] of [['soberana', false], ['preditora', true], ['analista', false], ['observadora', true]]) {
   await page.reload();
   await btn(page, /^Dificuldade/).click();
@@ -160,10 +160,10 @@ for (const [levelId, keyboard] of [['soberana', false], ['preditora', true], ['a
     echo ||= r.usedEcho;
     log.push(r.turns);
     if (i === 0 && levelId === 'soberana') await shot(page, 'vitoria');
-    await btn(page, i < ROOMS.length - 1 ? /^Próxima sala/ : 'Concluir o protótipo').click();
+    await btn(page, i < ROOMS.length - 1 ? /^Próxima sala/ : 'Concluir a campanha').click();
   }
   assert.ok(echo);
-  assert.ok(await page.getByRole('heading', { name: 'Fim do protótipo' }).isVisible());
+  assert.ok(await page.getByRole('heading', { name: 'Fim da campanha' }).isVisible());
   done(`campanha completa em ${levelId} por ${keyboard ? 'teclado' : 'clique'}; turnos ${log.join(', ')}`);
 }
 await shot(page, 'fim');
@@ -171,8 +171,8 @@ await shot(page, 'fim');
 await page.reload();
 assert.equal(await page.getByRole('button', { name: /^Continuar/ }).count(), 1);
 await btn(page, 'Salas').click();
-assert.equal(await page.locator('.sector.open').count(), 3);
-assert.equal(await page.locator('.sector.unbuilt').count(), 7);
+assert.equal(await page.locator('.sector.open').count(), 10);
+assert.equal(await page.locator('.sector.unbuilt').count(), 0);
 await shot(page, 'mapa-concluido');
 done('progresso sobrevive à recarga');
 

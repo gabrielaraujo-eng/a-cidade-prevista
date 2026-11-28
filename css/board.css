@@ -9,6 +9,7 @@
 .side { min-width: 0; }
 .meters { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-family: var(--mono); font-size: .85rem; }
 .meters p { margin: 0; }
+.milestone { color: var(--ink-soft); }
 .lock-bar { display: flex; gap: 2px; width: 100%; height: 10px; margin-top: .3rem; }
 .lock-bar i { flex: 1; border: 1px solid var(--ink-soft); }
 .lock-bar i.on { background: var(--ink); border-color: var(--ink); }
@@ -48,6 +49,7 @@
 .block-line { stroke: var(--ink); stroke-width: 2; opacity: .45; fill: none; }
 .coord { font: 600 20px var(--mono); fill: var(--ink-soft); text-anchor: middle; }
 .exit rect { fill: var(--goal); stroke: var(--ink); stroke-width: 6; }
+.exit.locked { opacity: .48; }
 .exit path, .record path { fill: none; stroke: var(--ink); stroke-width: 6; }
 .record path { fill: var(--paper-2); stroke-width: 4; }
 .hatch-line { fill: var(--danger); opacity: .42; }
@@ -67,6 +69,27 @@
 .echo-ring { fill: none; stroke: var(--echo); stroke-width: 4; }
 .echo-reach { fill: var(--echo); }
 .echo-count { font: 800 30px var(--mono); fill: var(--echo); paint-order: stroke; stroke: var(--paper-2); stroke-width: 7; }
+.door rect { fill: #59666a; stroke: var(--ink); stroke-width: 5; }
+.door path { stroke: #d8d2c3; stroke-width: 3; }
+.door.open { opacity: .24; }
+.switch rect { fill: #d4a64a; stroke: var(--ink); stroke-width: 5; }
+.switch circle { fill: var(--paper-2); stroke: var(--ink); stroke-width: 5; }
+.objective path { fill: #d4a64a; stroke: var(--ink); stroke-width: 5; }
+.objective circle { fill: var(--paper-2); }
+.objective.collected { opacity: .22; }
+.sensor path { fill: #bf6a51; stroke: var(--ink); stroke-width: 4; }
+.sensor path:last-child { fill: none; stroke: var(--paper-2); stroke-width: 6; }
+.sensor.triggered { opacity: .25; }
+.decoy circle { fill: none; stroke: var(--echo); stroke-width: 7; stroke-dasharray: 8 6; }
+.decoy path { stroke: var(--echo); stroke-width: 5; }
+.false-ring { fill: none; stroke: var(--echo); stroke-width: 4; stroke-dasharray: 5 5; }
+.movable-block rect { fill: var(--block); stroke: var(--ink); stroke-width: 5; }
+.movable-block path { fill: none; stroke: var(--ink); stroke-width: 4; opacity: .55; }
+.sentry { transform-box: fill-box; transform-origin: center; }
+.sentry circle { fill: #d4a64a; stroke: var(--ink); stroke-width: 5; }
+.sentry path { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+.sentry.captor circle:first-child { stroke: var(--danger); stroke-width: 10; }
+.beam { stroke: #d4a64a; stroke-width: 12; stroke-dasharray: 6 14; opacity: .48; pointer-events: none; }
 .target { fill: none; stroke: var(--ink-soft); stroke-width: 3; stroke-dasharray: 3 8; }
 .target-echo { stroke: var(--echo); stroke-width: 6; stroke-dasharray: none; }
 .preview { fill: none; stroke: var(--ink); stroke-width: 7; }

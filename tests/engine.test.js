@@ -29,7 +29,7 @@ test('mesmo estado, perfil e nível geram a mesma decisão', () => {
       const a = chooseOrder(room, initialState(room), LEVELS[level], createProfile());
       const b = chooseOrder(room, initialState(room), LEVELS[level], createProfile());
       assert.deepEqual([a.order, a.reason, a.prediction], [b.order, b.reason, b.prediction]);
-      assert.ok(a.prediction && ['move', 'wait', 'echo'].includes(a.prediction.type));
+      assert.ok(a.prediction && ['move', 'push', 'wait', 'echo'].includes(a.prediction.type));
     }
   }
 });
@@ -44,7 +44,6 @@ test('a avaliação considera saídas seguras e apoio do segundo perseguidor', (
   assert.equal(analyze(room, closing).safeMoves, 1);
   assert.equal(analyze(room, open).support, 5);
   assert.equal(analyze(room, closing).support, 3);
-
   const base = { route: 0, chase: 0, slack: 0, space: 0, guard: 0 };
   assert.ok(evaluate(room, closing, { ...base, mobility: 1 }) > evaluate(room, open, { ...base, mobility: 1 }));
   assert.ok(evaluate(room, closing, { ...base, support: 1 }) > evaluate(room, open, { ...base, support: 1 }));
@@ -66,7 +65,6 @@ test('o cache não muda a decisão', () => {
 });
 
 test('captura disponível em um turno é aproveitada', () => {
-  // Corredor sem saída lateral: avançar encurrala o jogador.
   const room = parseRoom({ id: 't', lock: 20, map: ['P..H.X', '####.#', '####..'] });
   for (const level of LEVEL_IDS) {
     const r = chooseOrder(room, initialState(room), LEVELS[level], null);
@@ -114,7 +112,7 @@ test('o hábito altera ordens em todos os níveis na sala 2', () => {
   }
 });
 
-test('a solução comprovada vence os quatro níveis nas três salas', () => {
+test('a solução comprovada vence os quatro níveis nas dez salas', () => {
   for (const def of ROOMS) {
     const room = parseRoom(def);
     const solver = createSolver(room);
@@ -127,6 +125,6 @@ test('a solução comprovada vence os quatro níveis nas três salas', () => {
 });
 
 test('a sala 5 não tem vitória garantida sem o Eco', () => {
-  const room = parseRoom({ ...ROOMS[2], echo: 0 });
+  const room = parseRoom({ ...ROOMS.find((r) => r.id === 5), echo: 0 });
   assert.equal(createSolver(room).canWin(initialState(room), room.lock), false);
 });

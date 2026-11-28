@@ -11,12 +11,14 @@ const lowerFirst = (t) => t[0].toLowerCase() + t.slice(1);
 
 export function describeOrder(room, order) {
   if (order.type === 'hold') return 'Manter posição';
+  if (order.type === 'rotate') return `Sentinela ${order.sentinel + 1}: girar para ${['norte', 'leste', 'sul', 'oeste'][order.to]}`;
   const who = room.unitStarts.length > 1 ? `Perseguidor ${order.unit + 1}` : 'Perseguidor';
   return `${who}: ${cellName(room, order.from)} → ${cellName(room, order.to)}`;
 }
 
 function describeAction(room, a) {
   if (a.type === 'wait') return 'Esperar';
+  if (a.type === 'push') return `Empurrar quadra de ${cellName(room, a.to)} para ${cellName(room, a.blockTo)}`;
   return `${a.type === 'move' ? 'Mover para' : 'Eco em'} ${cellName(room, a.to)}`;
 }
 
@@ -32,7 +34,7 @@ export function createGameScreen(section, app) {
     board = createBoard(room, { onCell, onHover });
 
     ui = {
-      turn: el('b'), lockText: el('b'), lockBar: el('div', { class: 'lock-bar', 'aria-hidden': 'true' }),
+      turn: el('b'), lockText: el('b'), milestone: el('p', { class: 'milestone' }), lockBar: el('div', { class: 'lock-bar', 'aria-hidden': 'true' }),
       order: el('p', { class: 'order-text' }), reason: el('p', { class: 'reason' }),
       status: el('p', { class: 'status', role: 'status', 'aria-live': 'polite' }),
       note: el('p', { class: 'note' }), log: el('ol', { class: 'log' }),
@@ -66,6 +68,7 @@ export function createGameScreen(section, app) {
           el('div', { class: 'meters' },
             el('p', {}, 'Turno ', ui.turn),
             el('p', {}, 'Bloqueio ', ui.lockText),
+            ui.milestone,
             ui.lockBar),
           el('div', { class: 'machine' },
             el('h2', {}, 'Ordem após sua ação'), ui.order, ui.reason),
@@ -91,8 +94,14 @@ export function createGameScreen(section, app) {
       lastLogged = session.last;
       const { info, order, guessed, action } = session.last;
       play(action.type === 'echo' ? 'echo' : order.type === 'move' && !info.orderFailed ? 'order' : 'step');
-      ui.outcome = info.orderFailed ? 'A ordem falhou: o caminho estava ocupado.'
-        : guessed ? 'A máquina previu sua ação.' : 'Você fugiu da previsão.';
+      const events = [
+        info.objectiveCollected && 'Núcleo recolhido.',
+        info.doorToggled && `Eclusa ${session.state.d & 1 ? 'aberta' : 'fechada'}.`,
+        info.sensorTriggered && 'Sensor disparado: o Bloqueio avançou mais.',
+        info.decoyTriggered && 'Trilha falsa ativada: o perseguidor vai segui-la.',
+      ].filter(Boolean).join(' ');
+      ui.outcome = `${info.orderFailed ? 'A ordem falhou: o caminho estava ocupado.'
+        : guessed ? 'A máquina previu sua ação.' : 'Você fugiu da previsão.'}${events ? ` ${events}` : ''}`;
     }
     if (!session.last) ui.outcome = roomDef.intro;
 
@@ -108,6 +117,14 @@ export function createGameScreen(section, app) {
     ui.lockText.textContent = `${state.lk}/${room.lock} · ${alert}`;
     ui.lockBar.dataset.level = alert;
     ui.lockBar.replaceChildren(...Array.from({ length: room.lock }, (_, i) => el('i', { class: i < state.lk ? 'on' : '' })));
+    const goals = [];
+    if (room.objectiveCells.length) goals.push(`Núcleos ${room.objectiveCells.filter((_, i) => state.o & (1 << i)).length}/${room.objectiveCells.length}`);
+    if (room.requiresDoorOpen) goals.push(`Eclusa ${state.d & 1 ? 'aberta' : 'fechada'}`);
+    if (room.requiresDecoy) goals.push(`Isca ${state.fx ? 'plantada' : 'pendente'}`);
+    if (room.requiresPush) goals.push(`Empurrões ${state.pu}`);
+    if (room.sensorLimit) goals.push(`Alarme ${state.al}/${room.sensorLimit}${room.requiresSensor && state.al === 0 ? ' · registre 1' : ''}`);
+    ui.milestone.hidden = !goals.length;
+    ui.milestone.textContent = goals.join(' · ');
 
     ui.order.textContent = plan ? describeOrder(room, plan.order) : phase === 'thinking' ? 'Analisando…' : '—';
     ui.reason.textContent = plan ? REASONS[plan.reason] : '';
@@ -139,11 +156,12 @@ export function createGameScreen(section, app) {
       el('li', {}, `Turno ${t.turn}: você, ${lowerFirst(describeAction(room, t.action))}; máquina, ${lowerFirst(describeOrder(room, t.order))}${t.info.orderFailed ? ' (falhou)' : ''}.`)));
 
     const targets = !ready ? [] : playerActions(room, state)
-      .filter((a) => (mode === 'echo' ? a.type === 'echo' : mode === 'move' && a.type === 'move'))
+      .filter((a) => (mode === 'echo' ? a.type === 'echo' : mode === 'move' && (a.type === 'move' || a.type === 'push')))
       .map((a) => a.to);
     board.render({
       state, plan: ready ? plan : null, selected: ready ? selected : null, cursor, targets, mode,
       captors: state.status === 'captured' ? session.last.info.captors : null,
+      sentries: state.status === 'captured' ? session.last.info.sentries : null,
       showRecord: !progress.records[roomDef.id],
     });
 
@@ -155,21 +173,24 @@ export function createGameScreen(section, app) {
     const { room, state, plan } = session;
     const { state: next, info } = applyTurn(room, state, selected, plan.order);
     const result = {
-      won: 'você alcança a saída.', captured: 'você será CAPTURADO.', locked: 'o Bloqueio fecha: derrota.',
+      won: 'você alcança a saída.', captured: info.sentries.length ? 'o feixe da sentinela alcança você.' : 'você será CAPTURADO.', locked: 'o Bloqueio fecha: derrota.',
       play: info.orderFailed ? 'seguro, e a ordem vai falhar.' : 'seguro neste turno.',
     }[next.status];
     return `${describeAction(room, selected)}: ${result}${confirmNeeded() ? ' Repita ou confirme.' : ''}`;
   }
 
   function findAction(a) {
-    return playerActions(session.room, session.state).find((b) => actionKey(a) === actionKey(b));
+    return playerActions(session.room, session.state).find((b) => actionKey(a) === actionKey(b)
+      || ((a.type === 'move' || a.type === 'push') && (b.type === 'move' || b.type === 'push') && a.to === b.to));
   }
 
   function choose(action) {
-    if (session.phase !== 'ready' || !findAction(action)) return;
-    const same = selected && actionKey(selected) === actionKey(action);
-    if (!confirmNeeded() || same) { selected = action; commit(); return; }
-    selected = action;
+    if (session.phase !== 'ready') return;
+    const legal = findAction(action);
+    if (!legal) return;
+    const same = selected && actionKey(selected) === actionKey(legal);
+    if (!confirmNeeded() || same) { selected = legal; commit(); return; }
+    selected = legal;
     play('select');
     update();
   }
@@ -203,7 +224,14 @@ export function createGameScreen(section, app) {
     else parts.push('rua');
     if (c === state.p) parts.push('você está aqui');
     if (state.u.includes(c)) parts.push('Perseguidor: captura quem terminar o turno em casa vizinha');
-    if (c === room.exit) parts.push('saída; unidades não podem ocupá-la');
+    if (room.doorSet.has(c)) parts.push(state.d & 1 ? 'eclusa aberta' : 'eclusa fechada; acione um painel');
+    if (room.switchSet.has(c)) parts.push('painel: ao entrar, alterna o estado das portas');
+    if (room.objectiveBits.has(c)) parts.push(state.o & room.objectiveBits.get(c) ? 'núcleo já recolhido' : 'núcleo necessário para liberar a saída');
+    if (room.sensorBits.has(c)) parts.push(state.tr & room.sensorBits.get(c) ? 'sensor já disparado nesta tentativa' : 'sensor: dispara e acelera o Bloqueio');
+    if (state.b.includes(c)) parts.push('quadra móvel: pode ser empurrada se houver espaço atrás');
+    if (room.sentinelStarts.includes(c)) parts.push(`sentinela voltada para ${['norte', 'leste', 'sul', 'oeste'][state.sd[room.sentinelStarts.indexOf(c)]]}; seu feixe para em paredes, eclusas fechadas e blocos`);
+    if (room.decoyCells.includes(c)) parts.push('marca falsa: ao pisar, desvia o perseguidor por quatro ordens');
+    if (c === room.exit) parts.push(`saída; unidades não podem ocupá-la${room.requiresSensor && state.al === 0 ? ' e exige que um sensor seja acionado' : ''}`);
     if (state.el > 0 && c === state.ec) parts.push(`Eco ativo por ${state.el} ordem(ns)`);
     if (plan && !room.walls[c] && dangerCells(room, state, plan.order).has(c)) parts.push('terminar este turno aqui é captura');
     return `${cellName(room, c)}: ${parts.join('; ')}.`;
@@ -214,7 +242,10 @@ export function createGameScreen(section, app) {
     if (mode === 'inspect') { cursor = c; ui.info.textContent = inspectText(c); update(); return; }
     if (mode === 'echo') { choose({ type: 'echo', to: c }); return; }
     if (c === session.state.p) choose({ type: 'wait' });
-    else choose({ type: 'move', to: c });
+    else {
+      const action = playerActions(session.room, session.state).find((a) => (a.type === 'move' || a.type === 'push') && a.to === c);
+      if (action) choose(action);
+    }
   }
 
   function onHover(c) {
@@ -243,7 +274,10 @@ export function createGameScreen(section, app) {
       update();
     } else {
       const n = step(state.p);
-      if (n >= 0) choose({ type: 'move', to: n });
+      if (n >= 0) {
+        const action = playerActions(room, state).find((a) => (a.type === 'move' || a.type === 'push') && a.to === n);
+        if (action) choose(action);
+      }
     }
   }
 
@@ -291,7 +325,7 @@ export function createGameScreen(section, app) {
     const buttons = won
       ? [next
           ? button(`Próxima sala: ${next.name}`, () => { close(); app.startRoom(next.id); }, { class: 'primary', 'data-autofocus': true })
-          : button('Concluir o protótipo', () => { close(); app.leaveGame(); app.router.reset('ending'); }, { class: 'primary', 'data-autofocus': true }),
+          : button('Concluir a campanha', () => { close(); app.leaveGame(); app.router.reset('ending'); }, { class: 'primary', 'data-autofocus': true }),
          button('Repetir', restart)]
       : [button('Tentar de novo', restart, { class: 'primary', 'data-autofocus': true })];
     buttons.push(button('Mapa', () => { close(); app.leaveGame(); app.router.reset('menu'); app.router.go('map'); }));

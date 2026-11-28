@@ -16,11 +16,11 @@ export function createProfile() {
 const nearest = (room, s, cell) => Math.min(99, ...s.u.map((q) => room.dist[cell][q]));
 
 function reaction(room, s, a) {
-  if (a.type !== 'move') return 'hold';
+  if (a.type !== 'move' && a.type !== 'push') return 'hold';
   return nearest(room, s, a.to) > nearest(room, s, s.p) ? 'retreat' : 'advance';
 }
 const towardExit = (room, s, a) =>
-  a.type === 'move' && room.dist[a.to][room.exit] < room.dist[s.p][room.exit];
+  (a.type === 'move' || a.type === 'push') && room.dist[a.to][room.exit] < room.dist[s.p][room.exit];
 
 export function observe(profile, room, s, action, predictedKey) {
   const key = actionKey(action);
@@ -98,8 +98,8 @@ export function habitRoute(profile, room, s, steps = 3) {
     const total = entries.reduce((a, [, v]) => a + v, 0);
     if (total < 1.5) break; // uma única passagem não é hábito
     const [key, v] = entries.sort((a, b) => b[1] - a[1])[0];
-    if (v / total < 0.55 || key[0] !== 'm') break;
-    const to = +key.slice(1);
+    if (v / total < 0.55 || !['m', 'p'].includes(key[0])) break;
+    const to = +(key[0] === 'p' ? key.slice(1).split('>')[0] : key.slice(1));
     if (!room.neighbors[cell].includes(to) || route.includes(to) || to === s.p) break;
     route.push(to);
     cell = to;
