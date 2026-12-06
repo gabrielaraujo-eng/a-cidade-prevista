@@ -13,16 +13,6 @@
 ![Code Size](https://img.shields.io/github/languages/code-size/gabrielaraujo-eng/a-cidade-prevista)
 ![Repository Size](https://img.shields.io/github/repo-size/gabrielaraujo-eng/a-cidade-prevista)
 
-## Testar localmente
-
-O projeto usa módulos JavaScript e Web Worker. Abra a pasta em um terminal e execute:
-
-```bash
-python3 -m http.server 8000
-```
-
-Depois, acesse `http://localhost:8000`.
-
 ## O que o jogo oferece
 
 Um puzzle tático em turnos no qual o jogador tenta escapar de uma máquina que anuncia suas ações e aprende seus hábitos. A previsão exata do próximo movimento fica oculta. Ao longo das salas entram eclusas, sentinelas e feixes, sensores, objetivos múltiplos, iscas e quadras empurráveis; cada mecânica usa as mesmas regras no jogo, na busca da máquina e no verificador.
