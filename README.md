@@ -13,6 +13,7 @@
 ![Languages Count](https://img.shields.io/github/languages/count/gabrielaraujo-eng/a-cidade-prevista)
 ![Code Size](https://img.shields.io/github/languages/code-size/gabrielaraujo-eng/a-cidade-prevista)
 ![Repository Size](https://img.shields.io/github/repo-size/gabrielaraujo-eng/a-cidade-prevista)
+![Link Checker](https://github.com/gabrielaraujo-eng/a-cidade-prevista/actions/workflows/link-checker.yml/badge.svg)
 
 ## O que o jogo oferece
 
