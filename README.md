@@ -8,6 +8,7 @@
 <p align="center"><strong><a href="https://gabrielaraujo-eng.github.io/a-cidade-prevista/">▶ Jogar A Cidade Prevista</a></strong></p>
 
 > **Campanha jogável de dez salas.** Explore uma planta tática em papel, com quatro níveis de dificuldade e uma máquina que tenta antecipar suas escolhas.
+
 ![Top Language](https://img.shields.io/github/languages/top/gabrielaraujo-eng/a-cidade-prevista)
 ![Languages Count](https://img.shields.io/github/languages/count/gabrielaraujo-eng/a-cidade-prevista)
 ![Code Size](https://img.shields.io/github/languages/code-size/gabrielaraujo-eng/a-cidade-prevista)
